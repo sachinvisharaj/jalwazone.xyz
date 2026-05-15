@@ -1,0 +1,267 @@
+// Version: 3.0.0
+type AviatorBet__1065453176 =
+  {
+    amount : Nat;
+    cashOutMultiplier : ?Nat;
+    id : Nat;
+    payout : Nat;
+    placedAt : Timestamp__893793742;
+    roundId : Nat;
+    settled : Bool;
+    userId : UserId__111450567;
+    won : ?Bool
+  };
+type BetTarget__739248829 =
+  {#color : Color__708451420; #number : Nat; #size : Size__472221924};
+type Bet__15831509 =
+  {
+    amount : Nat;
+    id : Nat;
+    payout : Nat;
+    periodNumber : Nat;
+    periodType : PeriodType__717837179;
+    placedAt : Timestamp__231157069;
+    settled : Bool;
+    target : BetTarget__739248829;
+    userId : UserId__508929232;
+    won : ?Bool
+  };
+type CRBet__475807019 =
+  {
+    amount : Nat;
+    cashOutLane : ?Nat;
+    cashedOut : Bool;
+    currentLane : Nat;
+    id : Nat;
+    payout : Nat;
+    placedAt : Timestamp__927272974;
+    roundId : Nat;
+    settled : Bool;
+    userId : UserId__832409579;
+    won : ?Bool
+  };
+type CRPhase__476090025 = {#active; #ended; #waiting};
+type CRRound__756167540 =
+  {
+    endTime : ?Timestamp__927272974;
+    id : Nat;
+    manualObstacleOverride : ?[Nat];
+    obstacleLanes : [Nat];
+    phase : CRPhase__476090025;
+    startTime : Timestamp__927272974;
+    totalLanes : Nat
+  };
+type Color__708451420 = {#green; #red; #violet};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DepositRequest__795660920 =
+  {
+    adminNote : ?Text;
+    amount : Nat;
+    createdAt : Timestamp__600497786;
+    id : Nat;
+    status : DepositStatus__213221768;
+    updatedAt : Timestamp__600497786;
+    userId : UserId__74810557;
+    utrNumber : Text
+  };
+type DepositSettings__682090904 =
+  {enabled : Bool; maxAmount : Nat; minAmount : Nat};
+type DepositStatus__213221768 = {#approved; #pending; #rejected};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OldTransaction__963748675 =
+  {
+    amount : Nat;
+    createdAt : Int;
+    id : Nat;
+    kind : OldTxKind__727471104;
+    note : Text;
+    userId : Nat
+  };
+type OldTxKind__727471104 =
+  {#betLost; #betPlaced; #betWon; #deposit; #withdrawal};
+type PeriodType__717837179 = {#min1; #min3; #min5; #sec30};
+type Period__605753643 =
+  {
+    endTime : Timestamp__231157069;
+    manualOverride : ?WinGoResult__975655740;
+    periodNumber : Nat;
+    periodType : PeriodType__717837179;
+    result : ?WinGoResult__975655740;
+    startTime : Timestamp__231157069
+  };
+type RoundPhase__522148680 = {#crashed; #flying; #waiting};
+type Round__574879873 =
+  {
+    crashPoint : Nat;
+    crashTime : ?Timestamp__893793742;
+    id : Nat;
+    manualCrashOverride : ?Nat;
+    phase : RoundPhase__522148680;
+    startTime : Timestamp__893793742
+  };
+type Size__472221924 = {#big; #small};
+type Timestamp__136757503 = Timestamp__301639476;
+type Timestamp__231157069 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type Timestamp__600497786 = Timestamp__301639476;
+type Timestamp__893793742 = Timestamp__301639476;
+type Timestamp__927272974 = Timestamp__301639476;
+type Transaction__15087323 =
+  {
+    amount : Nat;
+    createdAt : Timestamp__600497786;
+    id : Nat;
+    kind : TxKind__558685907;
+    note : Text;
+    userId : UserId__74810557
+  };
+type TxKind__558685907 =
+  {#adminCredit; #betLost; #betPlaced; #betWon; #deposit; #withdrawal};
+type UserId__111450567 = UserId__158757552;
+type UserId__158757552 = Nat;
+type UserId__315772724 = UserId__158757552;
+type UserId__508929232 = UserId__158757552;
+type UserId__74810557 = UserId__158757552;
+type UserId__832409579 = UserId__158757552;
+type User__933515552 =
+  {
+    var balance : Nat;
+    createdAt : Timestamp__136757503;
+    id : UserId__315772724;
+    var isAdmin : Bool;
+    var passwordHash : Text;
+    phone : Text
+  };
+type WinGoResult__975655740 =
+  {color : Color__708451420; number : Nat; size : Size__472221924};
+type WithdrawalSettings__480015420 =
+  {enabled : Bool; maxAmount : Nat; minAmount : Nat};
+actor ({
+  in adminState : {var adminSessionToken : ?Text};
+  in aviatorBets : List__415060402<AviatorBet__1065453176>;
+  in aviatorRounds : List__415060402<Round__574879873>;
+  in aviatorState :
+    {
+      var currentRoundId : Nat;
+      var manualCrashOverride : ?Nat;
+      var nextBetId : Nat;
+      var nextRoundId : Nat
+    };
+  in betState : {var nextBetId : Nat};
+  in bets : List__415060402<Bet__15831509>;
+  in crBets : List__415060402<CRBet__475807019>;
+  in crRounds : List__415060402<CRRound__756167540>;
+  in crState :
+    {
+      var currentRoundId : Nat;
+      var manualObstacleOverride : ?[Nat];
+      var nextBetId : Nat;
+      var nextRoundId : Nat
+    };
+  in depositSettingsHolder : {var settings : DepositSettings__682090904};
+  in periods : Map__605269027<Text, Period__605753643>;
+  in sessions : Map__605269027<Text, Nat>;
+  in transactions : List__415060402<OldTransaction__963748675>;
+  in txState : {var nextTxId : Nat};
+  in userState : {var nextUserId : Nat};
+  in users : List__415060402<User__933515552>;
+  in withdrawalSettingsHolder :
+    {var settings : WithdrawalSettings__480015420}
+}, {
+  stable adminState : {var adminSessionToken : ?Text};
+  stable aviatorBets :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AviatorBet__1065453176]];
+      var elementIndex : Nat__490723111
+    };
+  stable aviatorRounds :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Round__574879873]];
+      var elementIndex : Nat__490723111
+    };
+  stable aviatorState :
+    {
+      var currentRoundId : Nat;
+      var manualCrashOverride : ?Nat;
+      var nextBetId : Nat;
+      var nextRoundId : Nat
+    };
+  stable betState : {var nextBetId : Nat};
+  stable bets :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Bet__15831509]];
+      var elementIndex : Nat__490723111
+    };
+  stable crBets :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CRBet__475807019]];
+      var elementIndex : Nat__490723111
+    };
+  stable crRounds :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CRRound__756167540]];
+      var elementIndex : Nat__490723111
+    };
+  stable crState :
+    {
+      var currentRoundId : Nat;
+      var manualObstacleOverride : ?[Nat];
+      var nextBetId : Nat;
+      var nextRoundId : Nat
+    };
+  stable depositRequests :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?DepositRequest__795660920]];
+      var elementIndex : Nat__490723111
+    };
+  stable depositSettingsHolder : {var settings : DepositSettings__682090904};
+  stable drState : {var nextRequestId : Nat};
+  stable paymentQR : {var qrData : Text};
+  stable periods :
+    {
+      var root : Node__46230540<Text, Period__605753643>;
+      var size : Nat__490723111
+    };
+  stable sessions :
+    {var root : Node__46230540<Text, Nat>; var size : Nat__490723111};
+  stable transactions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Transaction__15087323]];
+      var elementIndex : Nat__490723111
+    };
+  stable txState : {var nextTxId : Nat};
+  stable userState : {var nextUserId : Nat};
+  stable users :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?User__933515552]];
+      var elementIndex : Nat__490723111
+    };
+  stable withdrawalSettingsHolder :
+    {var settings : WithdrawalSettings__480015420}
+});

@@ -1,0 +1,286 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk";
+    --font-body: "DM Sans";
+    --font-mono: "Courier New";
+    --radius: 0.75rem;
+
+    --background: 0.108 0.042 263;
+    --foreground: 0.96 0.005 240;
+    --card: 0.135 0.048 263;
+    --card-foreground: 0.96 0.005 240;
+    --popover: 0.14 0.05 263;
+    --popover-foreground: 0.96 0.005 240;
+
+    --primary: 0.72 0.145 174;
+    --primary-foreground: 0.08 0.02 263;
+
+    --secondary: 0.18 0.04 263;
+    --secondary-foreground: 0.85 0.01 240;
+    --muted: 0.17 0.038 263;
+    --muted-foreground: 0.52 0.03 240;
+
+    --accent: 0.78 0.165 75;
+    --accent-foreground: 0.08 0.02 263;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.2 0.04 263;
+    --input: 0.18 0.04 263;
+    --ring: 0.72 0.145 174;
+
+    --chart-1: 0.72 0.15 194;
+    --chart-2: 0.78 0.16 75;
+    --chart-3: 0.65 0.2 150;
+    --chart-4: 0.6 0.2 25;
+    --chart-5: 0.58 0.22 280;
+
+    --sidebar: 0.135 0.048 263;
+    --sidebar-foreground: 0.96 0.005 240;
+    --sidebar-primary: 0.72 0.145 174;
+    --sidebar-primary-foreground: 0.08 0.02 263;
+    --sidebar-accent: 0.17 0.038 263;
+    --sidebar-accent-foreground: 0.85 0.01 240;
+    --sidebar-border: 0.2 0.04 263;
+    --sidebar-ring: 0.72 0.145 174;
+
+    --game-green: 0.65 0.2 150;
+    --game-red: 0.6 0.2 25;
+    --game-violet: 0.58 0.22 280;
+
+    --bg-primary: #0a0e27;
+    --bg-card: #0d1535;
+    --bg-card-alt: #111d3c;
+    --color-teal: #00c9a7;
+    --color-orange: #f59e0b;
+    --color-red: #ef4444;
+    --color-green: #22c55e;
+    --color-violet: #8b5cf6;
+  }
+
+  .dark {
+    --background: 0.108 0.042 263;
+    --foreground: 0.96 0.005 240;
+    --card: 0.135 0.048 263;
+    --card-foreground: 0.96 0.005 240;
+    --popover: 0.14 0.05 263;
+    --popover-foreground: 0.96 0.005 240;
+    --primary: 0.72 0.145 174;
+    --primary-foreground: 0.08 0.02 263;
+    --secondary: 0.18 0.04 263;
+    --secondary-foreground: 0.85 0.01 240;
+    --muted: 0.17 0.038 263;
+    --muted-foreground: 0.52 0.03 240;
+    --accent: 0.78 0.165 75;
+    --accent-foreground: 0.08 0.02 263;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.2 0.04 263;
+    --input: 0.18 0.04 263;
+    --ring: 0.72 0.145 174;
+    --sidebar: 0.135 0.048 263;
+    --sidebar-foreground: 0.96 0.005 240;
+    --sidebar-primary: 0.72 0.145 174;
+    --sidebar-primary-foreground: 0.08 0.02 263;
+    --sidebar-accent: 0.17 0.038 263;
+    --sidebar-accent-foreground: 0.85 0.01 240;
+    --sidebar-border: 0.2 0.04 263;
+    --sidebar-ring: 0.72 0.145 174;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-color: #0a0e27;
+  }
+  html {
+    color-scheme: dark;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .transition-colors-fast {
+    transition: color 0.15s ease, background-color 0.15s ease, border-color
+      0.15s ease;
+  }
+  .glow-teal {
+    box-shadow: 0 0 20px rgba(0, 201, 167, 0.4);
+  }
+  .glow-gold {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+  }
+  .game-card {
+    background-color: #0d1535;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  }
+  .text-game-green {
+    color: #22c55e;
+  }
+  .text-game-red {
+    color: #ef4444;
+  }
+  .text-game-violet {
+    color: #8b5cf6;
+  }
+  .bg-game-green {
+    background-color: #22c55e;
+  }
+  .bg-game-red {
+    background-color: #ef4444;
+  }
+  .bg-game-violet {
+    background-color: #8b5cf6;
+  }
+  .border-game-green {
+    border-color: #22c55e;
+  }
+  .border-game-red {
+    border-color: #ef4444;
+  }
+  .border-game-violet {
+    border-color: #8b5cf6;
+  }
+  .font-display {
+    font-family: var(--font-display), sans-serif;
+  }
+  .font-body {
+    font-family: var(--font-body), sans-serif;
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px oklch(0.72 0.15 194 / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px oklch(0.72 0.15 194 / 0.7);
+  }
+}
+@keyframes countdown-flash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes slide-up {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes number-roll {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.btn-teal {
+  background-color: #00c9a7;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  transition: opacity 0.15s ease;
+}
+.btn-teal:hover {
+  opacity: 0.9;
+}
+
+.btn-orange {
+  background-color: #f59e0b;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  transition: opacity 0.15s ease;
+}
+.btn-orange:hover {
+  opacity: 0.9;
+}
+
+.btn-red {
+  background-color: #ef4444;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  transition: opacity 0.15s ease;
+}
+.btn-red:hover {
+  opacity: 0.9;
+}
+
+.text-jalwa-teal {
+  color: #00c9a7;
+}
+
+.text-jalwa-orange {
+  color: #f59e0b;
+}
+
+.bg-jalwa-navy {
+  background-color: #0a0e27;
+}
+
+.bg-jalwa-card {
+  background-color: #0d1535;
+}
+
+.bg-jalwa-card-alt {
+  background-color: #111d3c;
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0e27;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00c9a7;
+  border-radius: 2px;
+}

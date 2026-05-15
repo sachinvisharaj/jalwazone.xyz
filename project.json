@@ -1,0 +1,28 @@
+{
+  "overview": "Jalwa Zone is a full-stack online gaming platform with a deep navy dark theme matching the Jalwa.Game app style. Features WinGo color prediction game with live countdowns, complete wallet management, VIP tiers, agency/referral system, and an admin panel for managing game settings.",
+  "features": [
+    "WinGo color prediction game with 30s/1m/3m/5m periods and live countdown",
+    "Wallet with circular progress rings, deposit and withdrawal flows",
+    "VIP tier system with 10 levels, experience points, and monthly rewards",
+    "Agency/referral system with commission tracking and invitation codes",
+    "Transaction, deposit, and withdrawal history with status tracking",
+    "Notification center with read/unread states",
+    "Admin panel for managing deposit/withdrawal settings and WinGo result overrides",
+    "Deep navy dark theme matching Jalwa.Game app design with teal accents",
+    "All game categories with coming-soon pages for future expansion"
+  ],
+  "category": "gaming",
+  "tags": [
+    "gaming",
+    "prediction",
+    "wingo",
+    "wallet",
+    "vip",
+    "agency",
+    "jalwa",
+    "india",
+    "rupee",
+    "dark-theme"
+  ],
+  "last_updated": "2026-05-12T19:27:39.540Z"
+}

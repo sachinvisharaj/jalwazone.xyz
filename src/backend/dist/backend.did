@@ -1,0 +1,402 @@
+type WithdrawalSettings = 
+ record {
+   enabled: bool;
+   maxAmount: nat;
+   minAmount: nat;
+ };
+type WinGoResult = 
+ record {
+   color: Color;
+   number: nat;
+   size: Size;
+ };
+type WalletResult = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type UserPublic = 
+ record {
+   balance: nat;
+   createdAt: Timestamp;
+   id: UserId;
+   isAdmin: bool;
+   phone: text;
+ };
+type UserId = nat;
+type TxKind = 
+ variant {
+   adminCredit;
+   betLost;
+   betPlaced;
+   betWon;
+   deposit;
+   withdrawal;
+ };
+type Transaction = 
+ record {
+   amount: nat;
+   createdAt: Timestamp;
+   id: nat;
+   kind: TxKind;
+   note: text;
+   userId: UserId;
+ };
+type Timestamp = int;
+type Size = 
+ variant {
+   big;
+   small;
+ };
+type RoundSummary = 
+ record {
+   crashPoint: nat;
+   crashTime: opt Timestamp;
+   id: nat;
+   startTime: Timestamp;
+ };
+type RoundPublic = 
+ record {
+   crashPoint: opt nat;
+   crashTime: opt Timestamp;
+   id: nat;
+   phase: RoundPhase;
+   startTime: Timestamp;
+ };
+type RoundPhase = 
+ variant {
+   crashed;
+   flying;
+   waiting;
+ };
+type RegisterRequest = 
+ record {
+   password: text;
+   phone: text;
+ };
+type PeriodType = 
+ variant {
+   min1;
+   min3;
+   min5;
+   sec30;
+ };
+type PeriodState = 
+ record {
+   endTime: Timestamp;
+   hasResult: bool;
+   periodNumber: nat;
+   periodType: PeriodType;
+   result: opt WinGoResult;
+   startTime: Timestamp;
+ };
+type ManualOverrideRequest = 
+ record {
+   periodNumber: nat;
+   periodType: PeriodType;
+   result: WinGoResult;
+ };
+type LoginRequest = 
+ record {
+   password: text;
+   phone: text;
+ };
+type DepositStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+type DepositSettings = 
+ record {
+   enabled: bool;
+   maxAmount: nat;
+   minAmount: nat;
+ };
+type DepositRequest = 
+ record {
+   adminNote: opt text;
+   amount: nat;
+   createdAt: Timestamp;
+   id: nat;
+   status: DepositStatus;
+   updatedAt: Timestamp;
+   userId: UserId;
+   utrNumber: text;
+ };
+type Color = 
+ variant {
+   green;
+   red;
+   violet;
+ };
+type CashOutRequest = 
+ record {
+   betId: nat;
+   multiplierX100: nat;
+ };
+type CRRoundSummary = 
+ record {
+   endTime: opt Timestamp;
+   id: nat;
+   obstacleLanes: vec nat;
+   startTime: Timestamp;
+   totalLanes: nat;
+ };
+type CRRoundPublic = 
+ record {
+   endTime: opt Timestamp;
+   id: nat;
+   obstacleLanes: opt vec nat;
+   phase: CRPhase;
+   startTime: Timestamp;
+   totalLanes: nat;
+ };
+type CRResult = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type CRPhase = 
+ variant {
+   active;
+   ended;
+   waiting;
+ };
+type CRHopResult = 
+ variant {
+   cashedOut: nat;
+   crashed: nat;
+   err: text;
+   safe: nat;
+ };
+type CRHopRequest = record {betId: nat;};
+type CRBetRequest = record {amount: nat;};
+type CRBet = 
+ record {
+   amount: nat;
+   cashOutLane: opt nat;
+   cashedOut: bool;
+   currentLane: nat;
+   id: nat;
+   payout: nat;
+   placedAt: Timestamp;
+   roundId: nat;
+   settled: bool;
+   userId: UserId;
+   won: opt bool;
+ };
+type BetTarget = 
+ variant {
+   color: Color;
+   number: nat;
+   size: Size;
+ };
+type BetResult = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type BetRequest = 
+ record {
+   amount: nat;
+   periodNumber: nat;
+   periodType: PeriodType;
+   target: BetTarget;
+ };
+type Bet = 
+ record {
+   amount: nat;
+   id: nat;
+   payout: nat;
+   periodNumber: nat;
+   periodType: PeriodType;
+   placedAt: Timestamp;
+   settled: bool;
+   target: BetTarget;
+   userId: UserId;
+   won: opt bool;
+ };
+type AviatorResult = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type AviatorBetRequest = record {amount: nat;};
+type AviatorBet = 
+ record {
+   amount: nat;
+   cashOutMultiplier: opt nat;
+   id: nat;
+   payout: nat;
+   placedAt: Timestamp;
+   roundId: nat;
+   settled: bool;
+   userId: UserId;
+   won: opt bool;
+ };
+type AuthResult = 
+ variant {
+   err: text;
+   ok: UserPublic;
+ };
+service : {
+  adminAddBalance: (adminToken: text, userId: UserId, amount: nat) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  adminApproveDeposit: (adminToken: text, requestId: nat) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  adminClearManualResult: (adminToken: text, periodType: PeriodType,
+   periodNumber: nat) -> (variant {
+                            err: text;
+                            ok;
+                          });
+  adminGetDepositRequests: (adminToken: text) ->
+   (variant {
+      err: text;
+      ok: vec DepositRequest;
+    }) query;
+  adminLogin: (password: text) -> (variant {
+                                     err: text;
+                                     ok: text;
+                                   });
+  adminRejectDeposit: (adminToken: text, requestId: nat, reason: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  adminSetDepositSettings: (adminToken: text, settings: DepositSettings) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  adminSetManualResult: (adminToken: text, req: ManualOverrideRequest) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  adminSetPaymentQR: (adminToken: text, qrData: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  adminSetWithdrawalSettings: (adminToken: text, settings:
+   WithdrawalSettings) -> (variant {
+                             err: text;
+                             ok;
+                           });
+  aviatorClearOverride: (adminToken: text) -> (variant {
+                                                 err: text;
+                                                 ok;
+                                               });
+  aviatorCrashRound: (adminToken: text, finalMultiplierX100: nat) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  aviatorSetOverride: (adminToken: text, crashPointX100: nat) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  aviatorStartRound: (adminToken: text) -> (variant {
+                                              err: text;
+                                              ok: nat;
+                                            });
+  cashOutAviator: (token: text, req: CashOutRequest) -> (AviatorResult);
+  cashOutChickenRoad: (token: text, betId: nat) -> (CRResult);
+  chickenRoadHop: (token: text, req: CRHopRequest) -> (CRHopResult);
+  crClearObstacleOverride: (adminToken: text) -> (variant {
+                                                    err: text;
+                                                    ok;
+                                                  });
+  crEndRound: (adminToken: text) -> (variant {
+                                       err: text;
+                                       ok;
+                                     });
+  crSetObstacleOverride: (adminToken: text, obstacleLanes: vec nat) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  crStartRound: (adminToken: text) -> (variant {
+                                         err: text;
+                                         ok: nat;
+                                       });
+  deposit: (token: text, amount: nat) -> (WalletResult);
+  getAviatorHistory: (count: nat) -> (vec RoundSummary) query;
+  getAviatorRound: () -> (opt RoundPublic) query;
+  getBalance: (token: text) -> (variant {
+                                  err: text;
+                                  ok: nat;
+                                }) query;
+  getChickenRoadHistory: (count: nat) -> (vec CRRoundSummary) query;
+  getChickenRoadRound: () -> (opt CRRoundPublic) query;
+  getCurrentPeriod: (periodType: PeriodType) -> (PeriodState) query;
+  getDepositSettings: () -> (DepositSettings) query;
+  getMyAviatorBets: (token: text) ->
+   (variant {
+      err: text;
+      ok: vec AviatorBet;
+    }) query;
+  getMyBets: (token: text, periodType: opt PeriodType) ->
+   (variant {
+      err: text;
+      ok: vec Bet;
+    }) query;
+  getMyChickenRoadBets: (token: text) ->
+   (variant {
+      err: text;
+      ok: vec CRBet;
+    }) query;
+  getMyDepositRequests: (token: text) ->
+   (variant {
+      err: text;
+      ok: vec DepositRequest;
+    }) query;
+  getPaymentQR: () -> (text) query;
+  getPeriodHistory: (periodType: PeriodType, count: nat) ->
+   (vec PeriodState) query;
+  getProfile: (token: text) -> (opt UserPublic) query;
+  getTransactions: (token: text) ->
+   (variant {
+      err: text;
+      ok: vec Transaction;
+    }) query;
+  getUserById: (adminToken: text, userId: nat) ->
+   (variant {
+      err: text;
+      ok: UserPublic;
+    }) query;
+  getWithdrawalSettings: () -> (WithdrawalSettings) query;
+  isAdminToken: (token: text) -> (bool) query;
+  listUsers: (adminToken: text) ->
+   (variant {
+      err: text;
+      ok: vec UserPublic;
+    }) query;
+  login: (req: LoginRequest) ->
+   (variant {
+      err: text;
+      ok: record {
+            token: text;
+            user: UserPublic;
+          };
+    });
+  placeAviatorBet: (token: text, req: AviatorBetRequest) -> (AviatorResult);
+  placeBet: (token: text, req: BetRequest) -> (BetResult);
+  placeChickenRoadBet: (token: text, req: CRBetRequest) -> (CRResult);
+  register: (req: RegisterRequest) -> (AuthResult);
+  settlePeriods: () -> (nat);
+  submitDepositRequest: (token: text, amount: nat, utrNumber: text) ->
+   (variant {
+      err: text;
+      ok: nat;
+    });
+  withdraw: (token: text, amount: nat) -> (WalletResult);
+}
